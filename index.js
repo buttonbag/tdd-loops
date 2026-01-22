@@ -12,6 +12,15 @@
  */
 export function echo(word, n) {
   // TODO
+  let userString = ``;
+  if (n >= 1) {
+    for (let i=0; i < n; i++) {
+      userString+=word;
+    }
+    return userString;
+  } else {
+    return userString;
+  }
 }
 
 /**
@@ -28,6 +37,15 @@ export function echo(word, n) {
  */
 export function echoWithSpace(word, n) {
   // TODO
+  if (n<=0) {return ``};
+  if (word === ``) {return ``};
+  let userString = ``;
+  if (n >= 1) {
+    for (let i=1; i < n; i++) {
+      userString+=word+" ";
+    }
+    return userString += word;
+  }
 }
 
 /**
@@ -43,6 +61,11 @@ export function echoWithSpace(word, n) {
  */
 export function sumTo(n) {
   // TODO
+  let sum = 0;
+  for (let i = 0; i <= n; i++) {
+    sum+=i
+  }
+  return sum
 }
 
 /**
@@ -59,6 +82,12 @@ export function sumTo(n) {
  */
 export function sumFromTo(a, z) {
   // TODO
+  let sum = 0;
+  for (let i = a; i <= z; i++) {
+    console.log({a, z},sum+=i);
+  }
+  console.log({sum})
+  return sum
 }
 
 /**
@@ -74,6 +103,9 @@ export function sumFromTo(a, z) {
  */
 export function countdown(n) {
   // TODO
+  for (let i=n; i > 0; i--) {
+    console.log(i);
+  }
 }
 
 /**
@@ -89,6 +121,13 @@ export function countdown(n) {
  */
 export function sumOddsToN(n) {
   // TODO
+  let total = 0;
+  for (let i = 0; i <= n; i++) {
+    if (i % 2 === 1){
+      total+=i
+    }
+  }
+  return total
 }
 
 /**
@@ -109,6 +148,18 @@ export function sumOddsToN(n) {
  */
 export function getGrowthTime(start, target) {
   // TODO
+  if (start >= target) {
+    return 0
+  } else if (start <= 0) {
+    return
+  } else {
+    let minutes = 0;
+    while (start < target) {
+      minutes += 20;
+      start *= 2;
+    }
+    return minutes;
+  }
 }
 
 /**
@@ -129,6 +180,31 @@ export function getGrowthTime(start, target) {
  */
 export function getCompoundTime(start, rate, target) {
   // TODO
+  if ( start <= 0 || rate <= 0) {
+    return 
+  } else if ( start === target || start >= target ) {
+    return 0;
+  } else {
+
+    let years = 0;
+    let currentValue = start;
+
+    for(let i = 0; currentValue <= target; i++) {
+      currentValue += currentValue * rate;
+      years+=1
+      // console.log({currentValue, years});
+    }
+    return years;
+
+    // while (start < target) {
+    //   start+=start*rate;
+    //   years++
+    // }
+    // return years
+
+
+  }
+
 }
 
 /**
@@ -155,6 +231,15 @@ export function getCompoundTime(start, rate, target) {
  */
 export function moveWater(colander, bucket) {
   // TODO
+  if (colander <= 0) {return}
+  let trips = 0;
+  let cupsOfWater = 0;
+  while (cupsOfWater < bucket) {
+    cupsOfWater += colander;
+    colander = Math.max(1, colander - 1);
+    trips ++;
+  }
+  return trips;
 }
 
 /**
@@ -175,4 +260,18 @@ export function moveWater(colander, bucket) {
  */
 export function fizzbuzz(n) {
   // TODO
+  for (let i = 1; i <= n; i++) {
+    if ( i % 3 === 0 && i % 5 === 0 ) {
+      console.log(`fizzbuzz`);
+    }
+    else if ( i % 3 === 0 ) {
+      console.log(`fizz`);
+    }
+    else if ( i % 5 === 0 ) {
+      console.log(`buzz`);
+    } 
+    else {
+      console.log(i)
+    }
+  }
 }
